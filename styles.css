@@ -1,0 +1,782 @@
+/* ============================================================================
+ * Swiss Editorial Clinical Physiotherapy — PT. Selim Aktan Bio-Link Hub
+ * Glare-free Architectural Cool Slate-Stone canvas (#D8E0E8 -> #C9D4DF with
+ * #BFCBD8 edge vignetting), diagonal S-curve orthopedic spine backdrop,
+ * crisp #FFFFFF cards with 1.5px structural borders & logical inline-start
+ * accents, high-contrast credential & specialty tags, locked-LTR top bar.
+ * ============================================================================ */
+
+:root {
+  --stone-top: #D8E0E8;
+  --stone-bottom: #C9D4DF;
+  --stone-vignette: #BFCBD8;
+
+  --surface-card: #FFFFFF;
+  --surface-recessed: #EDF2F6;
+  --surface-pill: #EEF3F7;
+
+  --border-card: #B5C3D1;
+  --border-card-hover: #8FA4B8;
+  --border-recessed: #BDCBD8;
+  --border-chip: #9FB1C2;
+  --border-badge: #C5D2DF;
+  --border-rule: #AAB9C9;
+
+  --ink-navy: #0F2233;
+  --slate-body: #2F4356;
+  --slate-secondary: #43576A;
+  --slate-muted: #51667A;
+
+  --teal-surgical: #0F766E;
+  --teal-credential-bg: #E0F2F0;
+  --teal-credential-border: #99D5CE;
+  --teal-icon-bg: #E3F3F1;
+  --teal-icon-border: #B6DDD8;
+
+  --whatsapp-green: #15803D;
+  --whatsapp-icon-bg: #E2F5E9;
+  --whatsapp-icon-border: #B0DFC0;
+
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 6px 18px rgba(15, 34, 51, 0.08),
+    0 1px 3px rgba(15, 34, 51, 0.06);
+  --shadow-card-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 12px 26px -4px rgba(15, 34, 51, 0.13),
+    0 3px 8px rgba(15, 34, 51, 0.08);
+  --shadow-pill:
+    0 2px 6px rgba(15, 34, 51, 0.07),
+    0 1px 2px rgba(15, 34, 51, 0.05);
+
+  --font-en: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-ar: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--stone-top);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink-navy);
+  font-family: var(--font-en);
+  line-height: 1.5;
+  background-color: var(--stone-top);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-ar);
+}
+
+/* ---------- Architectural Cool Slate-Stone Canvas & Diagonal S-Curve Spine ---------- */
+.clinical-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--stone-top);
+  background-image:
+    radial-gradient(125% 95% at 50% 42%, rgba(216, 224, 232, 0.15) 36%, rgba(191, 203, 216, 0.62) 100%),
+    linear-gradient(to right, rgba(15, 34, 51, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 34, 51, 0.028) 1px, transparent 1px),
+    linear-gradient(165deg, var(--stone-top) 0%, var(--stone-bottom) 62%, var(--stone-vignette) 100%);
+  background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+  /* Optional: real Gray's Anatomy watermark slot
+   * Drop a clean monochrome engraving at `bio-site/assets/anatomy-plate.svg` (or .png),
+   * hide `.bg-spine-diagonal`, and layer it above the slate-stone canvas.
+   */
+}
+
+.bg-spine-diagonal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+/* ---------- Centered Single-Column Editorial Shell ---------- */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 468px;
+  margin: 0 auto;
+  padding: 18px 18px 36px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Top Utility Bar (Permanently Locked LTR — Zero Toggle Jump) ---------- */
+.top-bar {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 24px;
+  min-height: 48px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-card);
+  box-shadow: var(--shadow-pill);
+  color: var(--ink-navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  max-width: calc(100% - 138px);
+  overflow: hidden;
+}
+
+#status-pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal-surgical);
+  flex-shrink: 0;
+}
+
+.lang-toggle {
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-card);
+  box-shadow: var(--shadow-pill);
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--slate-body);
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 48px;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+/* Invisible expanded touch target to guarantee >=48px vertical tap comfort */
+.lang-btn::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+}
+
+.lang-btn[data-lang="ar"] {
+  font-family: var(--font-ar);
+  min-width: 60px;
+}
+
+.lang-btn:hover {
+  color: var(--ink-navy);
+}
+
+.lang-btn.is-active {
+  background: var(--ink-navy);
+  color: var(--surface-card);
+  box-shadow: 0 1px 3px rgba(15, 34, 51, 0.22);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--teal-surgical);
+  outline-offset: 2px;
+}
+
+/* ---------- Lightweight 180ms Opacity Fade Wrapper ---------- */
+.lang-transition-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.lang-transition-wrap.is-switching {
+  opacity: 0;
+}
+
+/* ---------- Profile Identity Hero ---------- */
+.hub-main {
+  flex: 1 0 auto;
+}
+
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+/* Dignified 116px Avatar Frame: crisp white double-border + solid clinical ring */
+.avatar-frame {
+  width: 116px;
+  height: 116px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--surface-card);
+  border: 2px solid var(--teal-surgical);
+  box-shadow:
+    0 8px 22px -6px rgba(15, 34, 51, 0.2),
+    0 2px 6px rgba(15, 34, 51, 0.1);
+  margin-bottom: 15px;
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  background: var(--ink-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.avatar-monogram {
+  font-family: var(--font-en);
+  font-size: 1.94rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--surface-card);
+  user-select: none;
+}
+
+.profile-name {
+  margin: 0 0 9px;
+  font-size: clamp(1.38rem, 4.4vw, 1.56rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-navy);
+  line-height: 1.22;
+}
+
+html[dir="rtl"] .profile-name {
+  font-size: clamp(1.28rem, 4.1vw, 1.46rem);
+  letter-spacing: 0;
+}
+
+/* High-Contrast Clinical Credential Pill Directly Below Name */
+.credential-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  margin-bottom: 11px;
+  border-radius: var(--radius-pill);
+  background: var(--teal-credential-bg);
+  border: 1px solid var(--teal-credential-border);
+  box-shadow: 0 1px 3px rgba(15, 34, 51, 0.06);
+  color: var(--teal-surgical);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+html[dir="rtl"] .credential-tag {
+  letter-spacing: 0;
+}
+
+.credential-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--teal-surgical);
+  flex-shrink: 0;
+}
+
+.profile-subtitle {
+  margin: 0 0 15px;
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--slate-body);
+  line-height: 1.45;
+  max-width: 38ch;
+}
+
+/* 4 High-Contrast Structured Specialty Chips */
+.specialty-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.specialty-tags li {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-chip);
+  box-shadow: 0 1px 3px rgba(15, 34, 51, 0.06);
+  color: var(--ink-navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.specialty-tags li:hover {
+  background: var(--teal-credential-bg);
+  border-color: var(--teal-surgical);
+}
+
+/* ---------- Action Groups & Micro-Section Headers ---------- */
+.action-group {
+  margin-bottom: 18px;
+}
+
+.action-group--contact {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.section-label-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 2px 11px;
+}
+
+.section-label {
+  margin: 0;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-navy);
+  white-space: nowrap;
+}
+
+html[dir="rtl"] .section-label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.82rem;
+}
+
+.section-line {
+  height: 1px;
+  flex: 1 1 auto;
+  background: var(--border-rule);
+}
+
+/* ---------- Crisp White Architectural CTA Cards with Logical Start Accent ---------- */
+.actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cta-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 15px;
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  color: var(--ink-navy);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-card);
+  border-inline-start: 3px solid var(--teal-surgical);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.cta-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-card-hover);
+  border-inline-start-color: var(--teal-surgical);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.cta-card:focus-visible {
+  outline: 2px solid var(--teal-surgical);
+  outline-offset: 2px;
+}
+
+/* Primary Featured Booking Card (Home Visit) */
+.cta-card--featured {
+  border-color: #9EC1BD;
+  border-inline-start: 3.5px solid var(--teal-surgical);
+}
+
+.cta-card--featured:hover {
+  border-color: var(--teal-surgical);
+}
+
+/* Direct Contact WhatsApp Card — Distinct 4px Clinical Green Inline-Start Bar */
+.cta-card--whatsapp {
+  border-color: #9CCBA9;
+  border-inline-start: 4px solid var(--whatsapp-green);
+}
+
+.cta-card--whatsapp:hover {
+  border-color: var(--whatsapp-green);
+  border-inline-start-color: var(--whatsapp-green);
+}
+
+.cta-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--teal-icon-bg);
+  border: 1px solid var(--teal-icon-border);
+  color: var(--teal-surgical);
+}
+
+.cta-card--whatsapp .cta-icon {
+  background: var(--whatsapp-icon-bg);
+  border-color: var(--whatsapp-icon-border);
+  color: var(--whatsapp-green);
+}
+
+.cta-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cta-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cta-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cta-title {
+  font-size: clamp(0.86rem, 2.55vw, 0.95rem);
+  font-weight: 700;
+  color: var(--ink-navy);
+  line-height: 1.28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cta-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--ink-navy);
+  background: var(--surface-pill);
+  border: 1px solid var(--border-badge);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+html[dir="rtl"] .cta-badge {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cta-card--whatsapp .cta-badge {
+  color: var(--whatsapp-green);
+  background: var(--whatsapp-icon-bg);
+  border-color: var(--whatsapp-icon-border);
+}
+
+.cta-sub {
+  margin-top: 3px;
+  font-size: clamp(0.73rem, 2.15vw, 0.795rem);
+  font-weight: 500;
+  color: var(--slate-secondary);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cta-chevron {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--slate-muted);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.cta-card:hover .cta-chevron {
+  color: var(--teal-surgical);
+  transform: translateX(2px);
+}
+
+.cta-card--whatsapp:hover .cta-chevron {
+  color: var(--whatsapp-green);
+}
+
+html[dir="rtl"] .cta-chevron {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .cta-card:hover .cta-chevron {
+  transform: scaleX(-1) translateX(2px);
+}
+
+/* ---------- Recessed Slate-White Secondary Link Bar (All Booking Options) ---------- */
+.secondary-link-wrap {
+  margin-top: 10px;
+}
+
+.secondary-link-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--slate-body);
+  background: var(--surface-recessed);
+  border: 1px solid var(--border-recessed);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.secondary-link-bar svg {
+  width: 16px;
+  height: 16px;
+  color: var(--teal-surgical);
+  flex-shrink: 0;
+}
+
+.secondary-link-bar:hover {
+  color: var(--ink-navy);
+  background: var(--surface-card);
+  border-color: var(--border-card-hover);
+  box-shadow: var(--shadow-pill);
+  transform: translateY(-1px);
+}
+
+.secondary-link-bar:focus-visible {
+  outline: 2px solid var(--teal-surgical);
+  outline-offset: 2px;
+}
+
+/* ---------- Dynamic Social Icon Dock (48px Touch Targets) ---------- */
+.social-section {
+  margin-top: 26px;
+  text-align: center;
+}
+
+.social-section[hidden] {
+  display: none;
+}
+
+.social-heading {
+  margin: 0 0 11px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--slate-muted);
+}
+
+html[dir="rtl"] .social-heading {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.social-dock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-navy);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-card);
+  box-shadow: var(--shadow-pill);
+  text-decoration: none;
+  transition:
+    transform 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.social-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.social-btn:hover {
+  color: var(--teal-surgical);
+  border-color: var(--teal-surgical);
+  box-shadow: 0 6px 14px -4px rgba(15, 34, 51, 0.15);
+  transform: translateY(-2px);
+}
+
+.social-btn:focus-visible {
+  outline: 2px solid var(--teal-surgical);
+  outline-offset: 2px;
+}
+
+/* ---------- Calm Legal Footer ---------- */
+.site-footer {
+  margin-top: 32px;
+  padding-top: 4px;
+  text-align: center;
+}
+
+.footer-rule {
+  height: 1px;
+  width: 100%;
+  margin-bottom: 16px;
+  background: var(--border-rule);
+}
+
+.footer-disclaimer {
+  margin: 0 auto 7px;
+  max-width: 44ch;
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--slate-body);
+  line-height: 1.55;
+}
+
+.footer-meta {
+  margin: 0;
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: var(--slate-muted);
+}
+
+/* ---------- Reduced Motion & Compact 360px Mobile Refinements ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lang-transition-wrap,
+  .cta-card,
+  .cta-chevron,
+  .social-btn,
+  .lang-btn,
+  .secondary-link-bar,
+  .specialty-tags li {
+    transition: none;
+  }
+
+  .cta-card:hover,
+  .social-btn:hover,
+  .secondary-link-bar:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .page-shell {
+    padding: 15px 14px 28px;
+  }
+
+  .status-pill {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    gap: 6px;
+  }
+
+  .cta-card {
+    padding: 13px 12px;
+    gap: 11px;
+  }
+
+  .cta-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .cta-badge {
+    font-size: 0.62rem;
+    padding: 2px 6px;
+  }
+}
