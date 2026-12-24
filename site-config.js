@@ -10,9 +10,8 @@ window.SITE_CONFIG = {
   defaultLang: "en",
 
   avatar: {
-    // Daylight photo swap: drop your cropped 800x800 portrait into
-    // `bio-site/assets/avatar.jpg` and set `src: "assets/avatar.jpg"`.
-    src: "",
+    // Daylight photo asset copied to `bio-site/assets/avatar.jpeg`.
+    src: "assets/avatar.jpeg",
     alt: "PT. Selim Aktan",
     monogram: "SA"
   },
@@ -28,7 +27,7 @@ window.SITE_CONFIG = {
         "Orthopedic & Spine",
         "Sports Rehab",
         "Post-Op",
-        "Pediatric"
+        "Pediatric Motor Rehab"
       ],
       bookSectionHeading: "Book a Session",
       contactSectionHeading: "Direct Contact",
@@ -47,7 +46,7 @@ window.SITE_CONFIG = {
         "عظام وعمود فقري",
         "إصابات ملاعب",
         "ما بعد العمليات",
-        "تأهيل أطفال"
+        "التأهيل الحركي للأطفال"
       ],
       bookSectionHeading: "حجز جلسة",
       contactSectionHeading: "تواصل مباشر",
@@ -123,7 +122,7 @@ window.SITE_CONFIG = {
   directContactActions: [
     {
       id: "whatsapp",
-      url: "https://wa.me/905426146956",
+      url: "https://wa.me/message/S54ETQSHMQWGC1",
       variant: "whatsapp",
       icon: "whatsapp",
       whatsappText: {
@@ -164,7 +163,7 @@ window.SITE_CONFIG = {
     {
       id: "facebook",
       label: { en: "Facebook", ar: "فيسبوك" },
-      url: ""
+      url: "https://www.facebook.com/pt.selimaktan/"
     },
     {
       id: "x",

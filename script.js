@@ -115,6 +115,9 @@
 
   function buildActionUrl(item, lang) {
     var base = item.url.trim();
+    if (/^https?:\/\/wa\.me\/message\//i.test(base)) {
+      return base;
+    }
     if (item.whatsappText && item.whatsappText[lang]) {
       var sep = base.indexOf("?") === -1 ? "?" : "&";
       return base + sep + "text=" + encodeURIComponent(item.whatsappText[lang]);
